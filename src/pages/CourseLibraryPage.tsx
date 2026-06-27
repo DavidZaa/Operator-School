@@ -1,37 +1,44 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen, Clock, PlayCircle } from "lucide-react";
 
-import { courses, lessons } from "@/data/curriculum";
-import { trackLabels } from "@/domain/labels";
+import { learningCourses } from "@/data/learningCourses";
+import { getCourseCompletion, loadLearningProgress, setActiveCourse } from "@/lib/learningProgress";
 
 export function CourseLibraryPage() {
+  const progress = loadLearningProgress();
+
   return (
     <section className="page-stack">
       <header className="page-header">
-        <p className="eyebrow">Course library</p>
-        <h1>Serious AI curriculum mapped to workplace implementation.</h1>
+        <p className="eyebrow">Courses</p>
+        <h1>Learn AI by working through modules, practices, and checkpoints.</h1>
         <p>
-          These courses are inspired by deep AI training topics: history, ML foundations, transformers, LLMs, infrastructure, workflow automation, safety, and business value.
+          Start with foundations, then move into prompting, agents, retrieval, automation, and practical career or business workflows.
         </p>
       </header>
       <div className="course-grid">
-        {courses.map((course) => (
+        {learningCourses.map((course) => (
           <article className="course-card" key={course.id}>
             <BookOpen size={22} />
             <h2>{course.title}</h2>
-            <p>{course.description}</p>
+            <p>{course.subtitle}</p>
             <div className="tag-row">
-              {course.trackIds.slice(0, 4).map((trackId) => (
-                <span key={trackId}>{trackLabels[trackId]}</span>
-              ))}
+              <span>{course.level}</span>
+              <span>
+                <Clock size={13} /> {course.modules.reduce((sum, module) => sum + module.minutes, 0)} min
+              </span>
+              <span>{course.modules.length} modules</span>
             </div>
-            <ul>
-              {course.lessonIds.map((lessonId) => {
-                const lesson = lessons.find((candidate) => candidate.id === lessonId);
-                return lesson === undefined ? null : <li key={lesson.id}>{lesson.title}</li>;
-              })}
+            <div className="progress-bar">
+              <span style={{ width: `${getCourseCompletion(course, progress)}%` }} />
+            </div>
+            <strong>{course.outcome}</strong>
+            <ul className="module-preview-list">
+              {course.modules.map((module) => (
+                <li key={module.id}>{module.title}</li>
+              ))}
             </ul>
-            <a className="secondary-link compact" href="#/lesson">
-              Start course
+            <a className="primary-link compact" href="#/course" onClick={() => setActiveCourse(course.id)}>
+              <PlayCircle size={16} /> Open course
             </a>
           </article>
         ))}

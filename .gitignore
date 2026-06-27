@@ -1,6 +1,6 @@
 node_modules/
 dist/
 dist-server/
-data/
+/data/
 .DS_Store
 *.log

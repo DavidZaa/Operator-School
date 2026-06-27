@@ -30,7 +30,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(() => {
     const stored = window.localStorage.getItem("aos_user");
-    return stored === null ? demoUser : (JSON.parse(stored) as User);
+    return stored === null ? null : (JSON.parse(stored) as User);
   });
 
   async function signup(input: SignupInput) {

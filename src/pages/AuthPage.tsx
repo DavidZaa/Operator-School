@@ -8,7 +8,7 @@ const roles = Object.keys(roleLabels) as UserRole[];
 
 export function AuthPage() {
   const { user, login, signup } = useAuth();
-  const [mode, setMode] = useState<"signup" | "login">("signup");
+  const [mode, setMode] = useState<"signup" | "login">("login");
   const [name, setName] = useState("New Operator");
   const [email, setEmail] = useState("demo@aioperatorschool.com");
   const [password, setPassword] = useState("operator123");
@@ -21,11 +21,12 @@ export function AuthPage() {
     try {
       if (mode === "signup") {
         await signup({ name, email, password, role });
-        setMessage("Signup complete. Run the diagnostic next.");
+        setMessage("Signup complete. Opening your learner home.");
       } else {
         await login(email, password);
-        setMessage("Login complete. Your workspace is ready.");
+        setMessage("Login complete. Opening your learner home.");
       }
+      window.location.hash = "/";
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Authentication failed.");
     }
@@ -34,10 +35,10 @@ export function AuthPage() {
   return (
     <section className="auth-layout">
       <div>
-        <p className="eyebrow">Auth and roles</p>
-        <h1>Sign up as the learner, owner, manager, or instructor you actually are.</h1>
+        <p className="eyebrow">AI Operator School</p>
+        <h1>Log in and start learning AI by doing the work.</h1>
         <p>
-          The MVP supports role-aware onboarding, team dashboards, admin views, and payments-ready plan selection. Use the demo credentials for the fastest walkthrough.
+          Your home page is a learning workspace: courses, modules, short lessons, practices, progress, and applied projects when you are ready.
         </p>
         <div className="signed-in-panel">
           <span>Current user</span>

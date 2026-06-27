@@ -140,9 +140,305 @@ button {
 .landing-page,
 .page-stack,
 .yc-page,
-.docs-page {
+.docs-page,
+.learner-home {
   display: grid;
   gap: 24px;
+}
+
+.learning-hero {
+  min-height: 430px;
+  border-radius: 8px;
+  padding: clamp(24px, 4vw, 54px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.62fr);
+  align-items: center;
+  gap: 26px;
+  color: #fff;
+  background:
+    linear-gradient(105deg, rgba(22, 33, 30, 0.94), rgba(31, 107, 87, 0.7)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.learning-hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 74px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.learning-hero p {
+  max-width: 760px;
+  color: #eef5f0;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.secondary-link.light {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.learning-card {
+  background: rgba(255, 253, 248, 0.95);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+}
+
+.learning-card span,
+.course-progress-box span {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.learning-card strong {
+  font-size: 26px;
+}
+
+.progress-bar {
+  height: 9px;
+  width: 100%;
+  border-radius: 999px;
+  background: #dfe3dd;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+}
+
+.learning-section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.learning-course-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.learning-course-pill {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  min-height: 180px;
+}
+
+.learning-course-pill:hover {
+  border-color: var(--green);
+  box-shadow: 0 12px 35px rgba(31, 107, 87, 0.13);
+}
+
+.learning-course-pill span,
+.module-kicker span {
+  width: fit-content;
+  border-radius: 999px;
+  background: #e9eee9;
+  color: var(--green-dark);
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.learning-course-pill small,
+.tag-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.course-workspace {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: 24px;
+  background: #ece8dd;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.course-progress-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.course-progress-box strong {
+  font-size: 30px;
+  color: var(--green);
+}
+
+.module-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.module-button {
+  min-height: 66px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 10px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.module-button.active,
+.module-button:hover {
+  background: #fff;
+  border-color: var(--line);
+}
+
+.module-button small {
+  color: var(--muted);
+}
+
+.module-reader {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: clamp(22px, 4vw, 46px);
+  display: grid;
+  gap: 24px;
+}
+
+.module-reader h1 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.05;
+}
+
+.module-summary {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.module-kicker,
+.quiz-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.module-block {
+  display: grid;
+  gap: 12px;
+}
+
+.module-block h2,
+.practice-panel h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module-block p,
+.practice-panel p {
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.quiz-block {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quiz-block h2 {
+  grid-column: 1 / -1;
+}
+
+.quiz-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8f6ef;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.quiz-options span {
+  border: 1px solid #d8d2c5;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quiz-options .correct {
+  background: #e2efe8;
+  border-color: #a8cdbb;
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.practice-panel {
+  background: #f2f0ea;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.practice-panel ul,
+.module-preview-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.secondary-button {
+  min-height: 42px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0 16px;
 }
 
 .hero-band {
@@ -740,13 +1036,15 @@ summary {
   }
 
   .hero-band,
+  .learning-hero,
   .full-band,
   .split-layout,
   .auth-layout,
   .submission-layout,
   .lesson-layout,
   .dashboard-hero,
-  .diagnostic-form {
+  .diagnostic-form,
+  .course-workspace {
     grid-template-columns: 1fr;
   }
 
@@ -763,6 +1061,15 @@ summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .learning-course-row,
+  .quiz-block {
+    grid-template-columns: 1fr;
+  }
+
+  .course-sidebar {
+    position: static;
+  }
+
   .main-panel {
     padding: 18px;
   }
@@ -772,7 +1079,8 @@ summary {
   .board-grid,
   .section-grid.four,
   .pricing-grid,
-  .project-grid {
+  .project-grid,
+  .learning-course-row {
     grid-template-columns: 1fr;
   }
 

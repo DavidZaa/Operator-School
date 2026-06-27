@@ -33,6 +33,8 @@ npm run dev:full
 - Client: `http://localhost:3000`
 - API: `http://localhost:8787`
 
+After login, the app opens to the learner home page. Use **Courses** to choose a course and **Learn** to work through modules, practices, and progress.
+
 ## Verify
 
 ```bash
@@ -43,4 +45,4 @@ npm run build
 
 ## Notes
 
-The UI also supports a local demo path through localStorage so the diagnostic, project submission, feedback, and portfolio loop can be explored even if a hosted API is not configured yet.
+The UI supports a local learning path through localStorage so course progress, practice submissions, diagnostic results, project submission, feedback, and portfolio loops can be explored quickly.

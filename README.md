@@ -1,21 +1,21 @@
 # AI Operator School
 
-AI Operator School is a YC-ready MVP for an AI education and implementation company. It is not a generic online course platform. It diagnoses what a learner actually does, recommends a role-based AI roadmap, teaches practical AI operator skills, makes the learner complete workplace projects, grades submissions against rubrics, and turns finished work into portfolio artifacts.
+AI Operator School is an AI education tool for learning practical AI by doing real exercises. Learners log in, land on a learning home page, choose courses, work through modules, complete practices, track progress, and later turn skills into Project Lab portfolio artifacts.
 
 ## Product Surface
 
+- Learner home page after login.
+- Course library focused on learning AI.
+- Course workspace with modules, lessons, objectives, quiz checks, and practice submissions.
+- Progress tracking for modules, practices, courses, and overall learning.
 - Landing page with the wedge: "AI training that turns employees into AI operators."
-- Pricing page for free, pro, cohort, team, and enterprise plans.
 - Signup/login with user roles.
 - Diagnostic survey and recommendation engine.
-- Personalized dashboard.
-- Course library and interactive lesson reader.
 - Project Lab with real deliverables, templates, guidance, and rubrics.
 - Submission and AI grading workflow.
 - Portfolio of completed AI workflows.
 - Team admin dashboard.
 - Instructor/admin dashboard.
-- YC application summary page.
 - Documentation page.
 
 ## Tech Stack
@@ -57,6 +57,8 @@ npm run build
 The app has shared TypeScript domain logic:
 
 - `src/domain/schemas.ts` defines roles, plans, diagnostics, lessons, courses, projects, submissions, grading, and portfolio artifacts.
+- `src/data/learningCourses.ts` defines the primary education product: courses, modules, lessons, quizzes, practices, and capstones.
+- `src/lib/learningProgress.ts` stores learner progress, active course, completed modules, and practice submissions.
 - `src/data/curriculum.ts` seeds serious AI curriculum and project lab content.
 - `src/lib/diagnostic.ts` generates role-based learning paths.
 - `src/lib/grading.ts` scores project submissions against rubrics.
@@ -72,4 +74,4 @@ See:
 
 ## Product Philosophy
 
-Most AI courses teach concepts. AI Operator School teaches people how to use AI to produce measurable work output. The wedge is education; the expansion path is workflow deployment, team analytics, certification, and enterprise AI transformation.
+The first product is an education tool. The learner should immediately understand what to learn next, open a course, complete modules, practice the skill, and build toward applied projects. Monetization exists in the codebase only as future context; it is no longer the center of the product experience.

@@ -4,14 +4,11 @@ import {
   BriefcaseBusiness,
   GraduationCap,
   Home,
-  LayoutDashboard,
   Library,
   LogOut,
   PanelsTopLeft,
   ShieldCheck,
-  Sparkles,
   UserRound,
-  WalletCards,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -19,34 +16,28 @@ import { useAuth } from "@/context/AuthContext";
 import { AdminPage } from "@/pages/AdminPage";
 import { AuthPage } from "@/pages/AuthPage";
 import { CourseLibraryPage } from "@/pages/CourseLibraryPage";
-import { DashboardPage } from "@/pages/DashboardPage";
+import { CourseWorkspacePage } from "@/pages/CourseWorkspacePage";
 import { DocumentationPage } from "@/pages/DocumentationPage";
 import { FeedbackPage } from "@/pages/FeedbackPage";
 import { LandingPage } from "@/pages/LandingPage";
-import { LessonPage } from "@/pages/LessonPage";
+import { LearnerHomePage } from "@/pages/LearnerHomePage";
 import { OnboardingPage } from "@/pages/OnboardingPage";
 import { PortfolioPage } from "@/pages/PortfolioPage";
-import { PricingPage } from "@/pages/PricingPage";
 import { ProjectLabPage } from "@/pages/ProjectLabPage";
 import { ProjectSubmissionPage } from "@/pages/ProjectSubmissionPage";
 import { TeamAdminPage } from "@/pages/TeamAdminPage";
-import { YCSummaryPage } from "@/pages/YCSummaryPage";
 
 const navItems = [
   { path: "/", label: "Home", icon: Home },
-  { path: "/pricing", label: "Pricing", icon: WalletCards },
-  { path: "/signup", label: "Auth", icon: UserRound },
-  { path: "/onboarding", label: "Diagnostic", icon: Sparkles },
-  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { path: "/courses", label: "Courses", icon: Library },
-  { path: "/lesson", label: "Lesson", icon: BookOpen },
+  { path: "/course", label: "Learn", icon: BookOpen },
+  { path: "/onboarding", label: "Diagnostic", icon: UserRound },
   { path: "/projects", label: "Project Lab", icon: BriefcaseBusiness },
   { path: "/submit", label: "Submit", icon: ShieldCheck },
   { path: "/feedback", label: "Feedback", icon: BarChart3 },
   { path: "/portfolio", label: "Portfolio", icon: PanelsTopLeft },
   { path: "/team", label: "Team", icon: GraduationCap },
   { path: "/admin", label: "Admin", icon: ShieldCheck },
-  { path: "/yc", label: "YC", icon: Sparkles },
   { path: "/docs", label: "Docs", icon: BookOpen },
 ] as const;
 
@@ -59,6 +50,10 @@ export function App() {
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  if (user === null) {
+    return <AuthPage />;
+  }
 
   return (
     <div className="app-shell">
@@ -104,19 +99,17 @@ function getCurrentPath() {
 function renderRoute(path: string) {
   switch (path) {
     case "/":
+      return <LearnerHomePage />;
+    case "/landing":
       return <LandingPage />;
-    case "/pricing":
-      return <PricingPage />;
     case "/signup":
       return <AuthPage />;
     case "/onboarding":
       return <OnboardingPage />;
-    case "/dashboard":
-      return <DashboardPage />;
     case "/courses":
       return <CourseLibraryPage />;
-    case "/lesson":
-      return <LessonPage />;
+    case "/course":
+      return <CourseWorkspacePage />;
     case "/projects":
       return <ProjectLabPage />;
     case "/submit":
@@ -129,11 +122,9 @@ function renderRoute(path: string) {
       return <TeamAdminPage />;
     case "/admin":
       return <AdminPage />;
-    case "/yc":
-      return <YCSummaryPage />;
     case "/docs":
       return <DocumentationPage />;
     default:
-      return <DashboardPage />;
+      return <LearnerHomePage />;
   }
 }
